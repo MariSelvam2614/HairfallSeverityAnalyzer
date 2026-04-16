@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hair Fall Severity Analyzer</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Open+Sans:wght@400;500&family=Montserrat:wght@500&display=swap" rel="stylesheet">
+
+    <style>
+        /* 🌿 Global Styles */
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: url("/static/images/Hair Loss Treatment By Dr_ Anju Methil _ Skin and Shape Clinic.jpeg") no-repeat center 28%;
+            /* 👆 Shifts image a bit lower (center 65%) */
+            background-attachment: fixed;
+            background-size: cover;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            color: #f9f5f1;
+            min-height: 100vh;
+            backdrop-filter: blur(3px);
+        }
+
+        /* 🌟 Title Styling */
+        h2 {
+            margin-top: 50px;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8em;
+            color: #fcead2;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(60, 30, 10, 0.6);
+        }
+
+        h3, h4 {
+            color: #ffe4b2;
+            margin-bottom: 10px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* 🌸 Upload Box */
+        .upload-box {
+            background: rgba(40, 25, 15, 0.7);
+            padding: 30px 40px;
+            display: inline-block;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            margin-top: 40px;
+            /* 👆 moved box lower */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .upload-box:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+        }
+
+        input[type="file"] {
+            background: #fff4e3;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #d1b48c;
+            cursor: pointer;
+            width: 80%;
+            color: #5a3e1b;
+            transition: background 0.3s ease;
+        }
+
+        input[type="file"]:hover {
+            background: #ffe9c6;
+        }
+
+        /* 💙 Buttons */
+        button {
+            background: linear-gradient(90deg, #8b4513, #b8860b);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: background 0.3s ease, transform 0.2s ease;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: linear-gradient(90deg, #5a2d0c, #8b6508);
+            transform: scale(1.05);
+        }
+
+        /* 📸 Uploaded Image */
+        .uploaded-image {
+            margin-top: 35px;
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        .uploaded-image img {
+            width: 260px;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.4);
+            border: 3px solid #f9f5f1;
+        }
+
+        /* 💡 Recommendations Section */
+        .recommendations {
+            margin-top: 40px;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        .recommendations h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8em;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            color: #f7e3b5;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.4);
+            letter-spacing: 1px;
+        }
+
+        .recommendation {
+            display: inline-block;
+            width: 240px;
+            margin: 15px;
+            vertical-align: top;
+            background: rgba(255, 248, 240, 0.85);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: left;
+            overflow: hidden;
+            animation: slideUp 0.7s ease-in-out both;
+        }
+
+        .recommendation:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+        }
+
+        .recommendation img {
+            width: 100%;
+            height: 140px;
+            border-radius: 10px;
+            object-fit: cover;
+            margin-bottom: 10px;
+        }
+
+        .recommendation h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.1em;
+            color: #8b4513;
+            margin: 10px 0 6px;
+            text-align: center;
+        }
+
+        .recommendation p {
+            font-size: 0.9em;
+            color: #3a2b1a;
+            text-align: justify;
+            line-height: 1.5em;
+        }
+
+        /* ✨ Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 📱 Responsive Design */
+        @media (max-width: 768px) {
+            .upload-box {
+                width: 85%;
+            }
+            .recommendation {
+                width: 85%;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <h2>Hair Fall Severity Analyzer</h2>
+
+    <div class="upload-box">
+        <form action="/predict" method="POST" enctype="multipart/form-data">
+            <input type="file" name="file" accept="image/*" required><br><br>
+            <button type="submit">Analyze</button>
+        </form>
+    </div>
+
+    {% if uploaded_image %}
+        <div class="uploaded-image">
+            <h4>Uploaded Image:</h4>
+            <img src="{{ uploaded_image }}" alt="Uploaded Image">
+        </div>
+    {% endif %}
+
+    {% if prediction %}
+        <h3>Prediction: {{ prediction }}</h3>
+
+        {% if severity != 'N/A' %}
+            <p><b>Severity:</b> {{ severity }}</p>
+        {% endif %}
+
+        {% if advice_list %}
+            <div class="recommendations">
+                <h3>Recommended Actions</h3>
+                {% for advice in advice_list %}
+                    <div class="recommendation">
+                        <img src="{{ advice.image }}" alt="{{ advice.name }}">
+                        <h4>{{ advice.name }}</h4>
+                        <p>{{ advice.goodness }}</p>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endif %}
+
+</body>
+</html>
